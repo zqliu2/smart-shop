@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>分类管理</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="page-container">
+    <h2 class="page-title">📂 分类管理</h2>
+
+    <div th:if="${msg}" class="success-msg" th:text="${msg}" style="margin-bottom: 15px;"></div>
+
+    <!-- 添加分类表单 -->
+    <div class="form-container" style="margin-bottom: 25px;">
+        <h4 style="margin-bottom: 15px;">添加新分类</h4>
+        <form th:action="@{/category/add}" method="post">
+            <div class="form-group">
+                <label>分类名称</label>
+                <input type="text" name="name" placeholder="请输入分类名称" required>
+            </div>
+            <div class="form-group">
+                <label>分类描述</label>
+                <textarea name="descp" rows="2" placeholder="请输入分类描述"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">添加</button>
+        </form>
+    </div>
+
+    <!-- 分类列表 -->
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>分类名称</th>
+            <th>描述</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="cat : ${categories}">
+            <td th:text="${cat.id}">1</td>
+            <td th:text="${cat.name}">分类</td>
+            <td th:text="${cat.descp}">描述</td>
+            <td>
+                <a class="btn btn-danger btn-sm"
+                   th:href="@{/category/delete/{id}(id=${cat.id})}"
+                   onclick="return confirm('确定要删除该分类吗？（关联的商品将失去分类）')">删除</a>
+            </td>
+        </tr>
+        <tr th:if="${categories == null || categories.isEmpty()}">
+            <td colspan="4" style="text-align: center; padding: 30px; color: #999;">暂无分类数据</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

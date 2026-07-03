@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>智慧商品信息管理系统</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="main-layout">
+    <!-- ===== 顶部标题栏 ===== -->
+    <div class="top-header">
+        🛒 智慧商品信息管理系统
+        <div class="user-info">
+            👤 <span sec:authentication="name">用户名</span>
+            <span sec:authorize="hasRole('admin')">（管理员）</span>
+            <span sec:authorize="hasRole('normal')">（普通用户）</span>
+            <a href="/logout">退出登录</a>
+        </div>
+    </div>
+
+    <!-- ===== 主体：侧边栏 + 内容 ===== -->
+    <div class="main-body">
+        <!-- 左侧导航菜单 -->
+        <div class="sidebar">
+            <div class="menu-title">导航菜单</div>
+            <a href="/welcome" target="contentFrame">🏠 首页</a>
+            <a href="/product/list" target="contentFrame">📦 商品列表</a>
+
+            <!-- 阶段四-4：仅管理员可见的管理菜单 -->
+            <span sec:authorize="hasRole('admin')">
+                <div class="menu-title">管理功能</div>
+                <a href="/product/add" target="contentFrame">➕ 商品添加</a>
+                <a href="/category/list" target="contentFrame">📂 分类管理</a>
+            </span>
+        </div>
+
+        <!-- iframe 内容区 -->
+        <div class="content-area">
+            <iframe name="contentFrame" src="/welcome"></iframe>
+        </div>
+    </div>
+</div>
+</body>
+</html>

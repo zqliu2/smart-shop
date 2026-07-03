@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>欢迎页</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="page-container welcome-page">
+    <h1>🎉 欢迎使用智慧商品信息管理系统</h1>
+    <p>
+        您好，<strong sec:authentication="name">用户</strong>！
+    </p>
+    <p>本系统是一个企业级商品信息管理平台，支持商品增删改查、多条件搜索、分页展示、<br>权限控制和缓存优化等功能。</p>
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>商品管理</h3>
+            <p>商品信息增删改查，多条件搜索，分页浏览</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>安全认证</h3>
+            <p>角色权限控制，管理员与普通用户分离</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>缓存优化</h3>
+            <p>Spring Cache + Redis 双重缓存，高性能响应</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

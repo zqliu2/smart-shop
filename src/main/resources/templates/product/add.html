@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>添加商品</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="page-container">
+    <h2 class="page-title">➕ 添加商品</h2>
+
+    <div class="form-container">
+        <form th:action="@{/product/add}" method="post">
+            <div class="form-group">
+                <label>商品名称</label>
+                <input type="text" name="name" placeholder="请输入商品名称" required>
+            </div>
+            <div class="form-group">
+                <label>商品分类</label>
+                <select name="catId" required>
+                    <option value="">请选择分类</option>
+                    <option th:each="cat : ${categories}"
+                            th:value="${cat.id}"
+                            th:text="${cat.name}"></option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>价格（元）</label>
+                <input type="number" name="price" step="0.01" min="0" placeholder="请输入价格" required>
+            </div>
+            <div class="form-group">
+                <label>发布日期</label>
+                <input type="date" name="releaseDate" required>
+            </div>
+            <div class="form-group">
+                <label>图片路径</label>
+                <input type="text" name="photoUrl" placeholder="如：/img/p1.jpg">
+            </div>
+            <div class="form-group">
+                <label>商品描述</label>
+                <textarea name="descp" rows="3" placeholder="请输入商品描述"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a href="/product/list" class="btn" style="background:#95a5a6; color:#fff;">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>
